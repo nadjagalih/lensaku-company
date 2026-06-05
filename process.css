@@ -1,0 +1,437 @@
+/* ============================================================
+   process.css — Lensaku Creative
+   Section: How We Work / Proses Layanan
+
+   Berisi style untuk 3 opsi layout:
+   1. ls-process--timeline   → Timeline vertikal
+   2. ls-process--stepper    → Horizontal stepper
+   3. ls-process--grid       → Card grid (mirip desain lama, lebih ringan)
+
+   Ganti class pada <section id="process"> untuk beralih opsi.
+   ============================================================ */
+
+/* ─── CSS Variables (sesuaikan dengan tema global kamu) ─── */
+:root {
+    --ls-gold:         #EF9F27;
+    --ls-gold-dark:    #BA7517;
+    --ls-gold-light:   #FAEEDA;
+    --ls-gold-deep:    #412402;
+
+    --ls-bg:           #0a0a0a;
+    --ls-bg-card:      #141414;
+    --ls-bg-card-hover:#1a1a1a;
+
+    --ls-border:       rgba(255, 255, 255, 0.08);
+    --ls-border-hover: rgba(239, 159, 39, 0.45);
+
+    --ls-text-primary: #ffffff;
+    --ls-text-muted:   rgba(255, 255, 255, 0.55);
+    --ls-text-dim:     rgba(255, 255, 255, 0.3);
+
+    --ls-radius-card:  18px;
+    --ls-radius-sm:    10px;
+
+    --ls-transition:   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Section Base ─── */
+.ls-process {
+    padding: 6rem 0 4rem;
+    background: var(--ls-bg);
+    overflow: hidden;
+}
+
+.ls-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ─── Header ─── */
+.process-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.process-header .section-tag {
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.process-header .section-tag .label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ls-gold);
+    background: rgba(239, 159, 39, 0.1);
+    border: 1px solid rgba(239, 159, 39, 0.25);
+    border-radius: 999px;
+    padding: 5px 16px;
+}
+
+.process-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--ls-text-primary);
+    margin: 0;
+    line-height: 1.15;
+}
+
+/* ─── Reveal Animation ─── */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+.reveal-d5 { transition-delay: 0.5s; }
+
+
+/* ============================================================
+   OPSI 1 — TIMELINE VERTIKAL
+   Tampil ketika <section> punya class: ls-process--timeline
+   ============================================================ */
+
+/* Sembunyikan semua layout kecuali yang aktif */
+.ls-process .process-timeline,
+.ls-process .process-stepper,
+.ls-process .process-grid {
+    display: none;
+}
+.ls-process--timeline .process-timeline { display: block; }
+.ls-process--stepper  .process-stepper  { display: block; }
+.ls-process--grid     .process-grid     { display: grid; }
+
+/* Timeline */
+.process-timeline {
+    position: relative;
+    padding-left: 3rem;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.process-timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 16px;
+    bottom: 16px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--ls-gold), transparent);
+    border-radius: 2px;
+}
+
+.tl-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+}
+.tl-item:last-child { margin-bottom: 0; }
+
+.tl-dot {
+    position: absolute;
+    left: -3rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ls-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    top: 2px;
+    z-index: 1;
+}
+.tl-dot span {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ls-gold-deep);
+    line-height: 1;
+}
+
+.tl-card {
+    flex: 1;
+    background: var(--ls-bg-card);
+    border: 1px solid var(--ls-border);
+    border-radius: var(--ls-radius-card);
+    padding: 1.25rem 1.5rem;
+    transition: border-color var(--ls-transition), background var(--ls-transition);
+}
+.tl-card:hover {
+    border-color: var(--ls-border-hover);
+    background: var(--ls-bg-card-hover);
+}
+
+.tl-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ls-gold);
+    margin: 0 0 6px;
+}
+.tl-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ls-text-primary);
+    margin: 0 0 8px;
+}
+.tl-desc {
+    font-size: 0.875rem;
+    color: var(--ls-text-muted);
+    margin: 0;
+    line-height: 1.65;
+}
+
+.tl-icon {
+    font-size: 22px;
+    color: var(--ls-gold);
+    opacity: 0.7;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+
+/* ============================================================
+   OPSI 2 — HORIZONTAL STEPPER
+   Tampil ketika <section> punya class: ls-process--stepper
+   ============================================================ */
+
+.process-stepper {
+    max-width: 960px;
+    margin: 0 auto;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.stepper-track {
+    display: flex;
+    align-items: flex-start;
+    min-width: 680px;
+    gap: 0;
+}
+
+.stepper-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.stepper-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ls-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+    transition: transform var(--ls-transition), box-shadow var(--ls-transition);
+}
+.stepper-circle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 6px rgba(239, 159, 39, 0.15);
+}
+.stepper-circle i {
+    font-size: 22px;
+    color: var(--ls-gold-deep);
+}
+
+.stepper-line {
+    position: absolute;
+    top: 26px;
+    left: calc(50% + 26px);
+    right: calc(-50% + 26px);
+    height: 2px;
+    background: var(--ls-border);
+    z-index: 0;
+}
+/* Garis aktif (bisa dikontrol via JS jika butuh state progress) */
+.stepper-item.done .stepper-line {
+    background: var(--ls-gold);
+    opacity: 0.4;
+}
+
+.stepper-num {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ls-gold);
+    margin: 0 0 4px;
+}
+.stepper-text {
+    font-size: 0.78rem;
+    color: var(--ls-text-muted);
+    line-height: 1.45;
+    padding: 0 6px;
+    margin: 0;
+}
+
+
+/* ============================================================
+   OPSI 3 — CARD GRID (DEFAULT AKTIF)
+   Tampil ketika <section> punya class: ls-process--grid
+   ============================================================ */
+
+.process-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+    .process-grid { grid-template-columns: 1fr; }
+}
+
+.process-step {
+    background: var(--ls-bg-card);
+    border: 1px solid var(--ls-border);
+    border-radius: var(--ls-radius-card);
+    padding: 2rem 1.75rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color var(--ls-transition), transform var(--ls-transition), background var(--ls-transition);
+    cursor: default;
+}
+.process-step::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--ls-gold);
+    opacity: 0;
+    transition: opacity var(--ls-transition);
+}
+.process-step:hover {
+    border-color: var(--ls-border-hover);
+    background: var(--ls-bg-card-hover);
+    transform: translateY(-4px);
+}
+.process-step:hover::before {
+    opacity: 1;
+}
+
+/* Nomor besar dekoratif di background */
+.step-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.process-num {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(239, 159, 39, 0.12);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transition: color var(--ls-transition);
+}
+.process-step:hover .process-num {
+    color: rgba(239, 159, 39, 0.22);
+}
+
+.step-icon {
+    font-size: 26px;
+    color: var(--ls-gold);
+    opacity: 0.8;
+    transition: opacity var(--ls-transition), transform var(--ls-transition);
+}
+.process-step:hover .step-icon {
+    opacity: 1;
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.process-step h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ls-text-primary);
+    margin: 0 0 0.65rem;
+    line-height: 1.3;
+}
+.process-step p {
+    font-size: 0.875rem;
+    color: var(--ls-text-muted);
+    margin: 0;
+    line-height: 1.7;
+}
+
+
+/* ─── Marquee ─── */
+.ls-why__marquee {
+    margin-top: 4.5rem;
+    overflow: hidden;
+    border-top: 1px solid var(--ls-border);
+    border-bottom: 1px solid var(--ls-border);
+    padding: 1rem 0;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-wrap {
+    display: flex;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-track:hover { animation-play-state: paused; }
+
+@keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ls-text-muted);
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+.marquee-item:hover { color: var(--ls-gold); }
+
+.marquee-item .dot {
+    font-size: 0.6rem;
+    color: var(--ls-gold);
+    opacity: 0.6;
+}
+
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .ls-process { padding: 4rem 0 3rem; }
+    .process-header { margin-bottom: 2.5rem; }
+    .process-timeline { padding-left: 2.25rem; }
+    .tl-dot { left: -2.25rem; }
+}
